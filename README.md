@@ -226,4 +226,3 @@ Ping Pong in [open-xy-core-machines](https://github.com/etcetc000/open-xy-core-m
 Copyright (c) 2026 Open-XY contributors, MIT License. Its design follows AS
 D-Delay by Sabroi (sabroi.com): the tap spread (Inc and Rnd), the tap level
 curve and the input-diffusion lengths and gains. No D-Delay code is included.
-Ask Sabroi before publishing it as a port of D-Delay.
