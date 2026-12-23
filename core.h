@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/effect.hpp>
+#include <opxy/effect/Effect.hpp>
 #include "timing.h"
 
 // Comet: a five-tap stereo delay with a diffuser in its feedback loop, after

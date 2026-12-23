@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "comet",
   "name": "Comet",
   "parameters": [
@@ -10,11 +10,19 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Off",
-          "On"
+          {
+            "id": "off",
+            "label": "Off"
+          },
+          {
+            "id": "on",
+            "label": "On"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "time",
@@ -25,7 +33,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "feedback",
@@ -36,7 +46,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "dry",
@@ -47,7 +59,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "taps",
@@ -56,15 +70,32 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
+          {
+            "id": "choice0",
+            "label": "1"
+          },
+          {
+            "id": "choice1",
+            "label": "2"
+          },
+          {
+            "id": "choice2",
+            "label": "3"
+          },
+          {
+            "id": "choice3",
+            "label": "4"
+          },
+          {
+            "id": "choice4",
+            "label": "5"
+          }
         ]
       },
-      "display": "enum",
-      "control": 0
+      "control": 0,
+      "slot": 4,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "deviate",
@@ -75,8 +106,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 1
+      "control": 1,
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "curve",
@@ -87,8 +120,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 2
+      "control": 2,
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "diffuse",
@@ -99,8 +134,10 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent",
-      "control": 3
+      "control": 3,
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -204,279 +241,1374 @@
       "id": "mode",
       "label": "Mode",
       "default": 0,
-      "display": "enum",
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Inc",
-          "Rnd",
-          "Inc 2",
-          "Rnd 2",
-          "Inc 3",
-          "Rnd 3",
-          "Inc 4",
-          "Rnd 4",
-          "Inc 5",
-          "Rnd 5",
-          "Inc 6",
-          "Rnd 6",
-          "Inc 7",
-          "Rnd 7",
-          "Inc 8",
-          "Rnd 8",
-          "Inc 9",
-          "Rnd 9",
-          "Inc 10",
-          "Rnd 10",
-          "Inc 11",
-          "Rnd 11",
-          "Inc 12",
-          "Rnd 12",
-          "Inc 13",
-          "Rnd 13",
-          "Inc 14",
-          "Rnd 14",
-          "Inc 15",
-          "Rnd 15",
-          "Inc 16",
-          "Rnd 16",
-          "Inc 17",
-          "Rnd 17",
-          "Inc 18",
-          "Rnd 18",
-          "Inc 19",
-          "Rnd 19",
-          "Inc 20",
-          "Rnd 20",
-          "Inc 21",
-          "Rnd 21",
-          "Inc 22",
-          "Rnd 22",
-          "Inc 23",
-          "Rnd 23",
-          "Inc 24",
-          "Rnd 24",
-          "Inc 25",
-          "Rnd 25",
-          "Inc 26",
-          "Rnd 26",
-          "Inc 27",
-          "Rnd 27",
-          "Inc 28",
-          "Rnd 28",
-          "Inc 29",
-          "Rnd 29",
-          "Inc 30",
-          "Rnd 30",
-          "Inc 31",
-          "Rnd 31",
-          "Inc 32",
-          "Rnd 32",
-          "Inc 33",
-          "Rnd 33",
-          "Inc 34",
-          "Rnd 34",
-          "Inc 35",
-          "Rnd 35",
-          "Inc 36",
-          "Rnd 36",
-          "Inc 37",
-          "Rnd 37",
-          "Inc 38",
-          "Rnd 38",
-          "Inc 39",
-          "Rnd 39",
-          "Inc 40",
-          "Rnd 40",
-          "Inc 41",
-          "Rnd 41",
-          "Inc 42",
-          "Rnd 42",
-          "Inc 43",
-          "Rnd 43",
-          "Inc 44",
-          "Rnd 44",
-          "Inc 45",
-          "Rnd 45",
-          "Inc 46",
-          "Rnd 46",
-          "Inc 47",
-          "Rnd 47",
-          "Inc 48",
-          "Rnd 48",
-          "Inc 49",
-          "Rnd 49",
-          "Inc 50",
-          "Rnd 50",
-          "Inc 51",
-          "Rnd 51",
-          "Inc 52",
-          "Rnd 52",
-          "Inc 53",
-          "Rnd 53",
-          "Inc 54",
-          "Rnd 54",
-          "Inc 55",
-          "Rnd 55",
-          "Inc 56",
-          "Rnd 56",
-          "Inc 57",
-          "Rnd 57",
-          "Inc 58",
-          "Rnd 58",
-          "Inc 59",
-          "Rnd 59",
-          "Inc 60",
-          "Rnd 60",
-          "Inc 61",
-          "Rnd 61",
-          "Inc 62",
-          "Rnd 62",
-          "Inc 63",
-          "Rnd 63",
-          "Inc 64",
-          "Rnd 64",
-          "Inc 65",
-          "Rnd 65",
-          "Inc 66",
-          "Rnd 66",
-          "Inc 67",
-          "Rnd 67",
-          "Inc 68",
-          "Rnd 68",
-          "Inc 69",
-          "Rnd 69",
-          "Inc 70",
-          "Rnd 70",
-          "Inc 71",
-          "Rnd 71",
-          "Inc 72",
-          "Rnd 72",
-          "Inc 73",
-          "Rnd 73",
-          "Inc 74",
-          "Rnd 74",
-          "Inc 75",
-          "Rnd 75",
-          "Inc 76",
-          "Rnd 76",
-          "Inc 77",
-          "Rnd 77",
-          "Inc 78",
-          "Rnd 78",
-          "Inc 79",
-          "Rnd 79",
-          "Inc 80",
-          "Rnd 80",
-          "Inc 81",
-          "Rnd 81",
-          "Inc 82",
-          "Rnd 82",
-          "Inc 83",
-          "Rnd 83",
-          "Inc 84",
-          "Rnd 84",
-          "Inc 85",
-          "Rnd 85",
-          "Inc 86",
-          "Rnd 86",
-          "Inc 87",
-          "Rnd 87",
-          "Inc 88",
-          "Rnd 88",
-          "Inc 89",
-          "Rnd 89",
-          "Inc 90",
-          "Rnd 90",
-          "Inc 91",
-          "Rnd 91",
-          "Inc 92",
-          "Rnd 92",
-          "Inc 93",
-          "Rnd 93",
-          "Inc 94",
-          "Rnd 94",
-          "Inc 95",
-          "Rnd 95",
-          "Inc 96",
-          "Rnd 96",
-          "Inc 97",
-          "Rnd 97",
-          "Inc 98",
-          "Rnd 98",
-          "Inc 99",
-          "Rnd 99",
-          "Inc 100",
-          "Rnd 100",
-          "Inc 101",
-          "Rnd 101",
-          "Inc 102",
-          "Rnd 102",
-          "Inc 103",
-          "Rnd 103",
-          "Inc 104",
-          "Rnd 104",
-          "Inc 105",
-          "Rnd 105",
-          "Inc 106",
-          "Rnd 106",
-          "Inc 107",
-          "Rnd 107",
-          "Inc 108",
-          "Rnd 108",
-          "Inc 109",
-          "Rnd 109",
-          "Inc 110",
-          "Rnd 110",
-          "Inc 111",
-          "Rnd 111",
-          "Inc 112",
-          "Rnd 112",
-          "Inc 113",
-          "Rnd 113",
-          "Inc 114",
-          "Rnd 114",
-          "Inc 115",
-          "Rnd 115",
-          "Inc 116",
-          "Rnd 116",
-          "Inc 117",
-          "Rnd 117",
-          "Inc 118",
-          "Rnd 118",
-          "Inc 119",
-          "Rnd 119",
-          "Inc 120",
-          "Rnd 120",
-          "Inc 121",
-          "Rnd 121",
-          "Inc 122",
-          "Rnd 122",
-          "Inc 123",
-          "Rnd 123",
-          "Inc 124",
-          "Rnd 124",
-          "Inc 125",
-          "Rnd 125",
-          "Inc 126",
-          "Rnd 126",
-          "Inc 127",
-          "Rnd 127"
+          {
+            "id": "inc",
+            "label": "Inc"
+          },
+          {
+            "id": "rnd",
+            "label": "Rnd"
+          },
+          {
+            "id": "inc2",
+            "label": "Inc 2"
+          },
+          {
+            "id": "rnd2",
+            "label": "Rnd 2"
+          },
+          {
+            "id": "inc3",
+            "label": "Inc 3"
+          },
+          {
+            "id": "rnd3",
+            "label": "Rnd 3"
+          },
+          {
+            "id": "inc4",
+            "label": "Inc 4"
+          },
+          {
+            "id": "rnd4",
+            "label": "Rnd 4"
+          },
+          {
+            "id": "inc5",
+            "label": "Inc 5"
+          },
+          {
+            "id": "rnd5",
+            "label": "Rnd 5"
+          },
+          {
+            "id": "inc6",
+            "label": "Inc 6"
+          },
+          {
+            "id": "rnd6",
+            "label": "Rnd 6"
+          },
+          {
+            "id": "inc7",
+            "label": "Inc 7"
+          },
+          {
+            "id": "rnd7",
+            "label": "Rnd 7"
+          },
+          {
+            "id": "inc8",
+            "label": "Inc 8"
+          },
+          {
+            "id": "rnd8",
+            "label": "Rnd 8"
+          },
+          {
+            "id": "inc9",
+            "label": "Inc 9"
+          },
+          {
+            "id": "rnd9",
+            "label": "Rnd 9"
+          },
+          {
+            "id": "inc10",
+            "label": "Inc 10"
+          },
+          {
+            "id": "rnd10",
+            "label": "Rnd 10"
+          },
+          {
+            "id": "inc11",
+            "label": "Inc 11"
+          },
+          {
+            "id": "rnd11",
+            "label": "Rnd 11"
+          },
+          {
+            "id": "inc12",
+            "label": "Inc 12"
+          },
+          {
+            "id": "rnd12",
+            "label": "Rnd 12"
+          },
+          {
+            "id": "inc13",
+            "label": "Inc 13"
+          },
+          {
+            "id": "rnd13",
+            "label": "Rnd 13"
+          },
+          {
+            "id": "inc14",
+            "label": "Inc 14"
+          },
+          {
+            "id": "rnd14",
+            "label": "Rnd 14"
+          },
+          {
+            "id": "inc15",
+            "label": "Inc 15"
+          },
+          {
+            "id": "rnd15",
+            "label": "Rnd 15"
+          },
+          {
+            "id": "inc16",
+            "label": "Inc 16"
+          },
+          {
+            "id": "rnd16",
+            "label": "Rnd 16"
+          },
+          {
+            "id": "inc17",
+            "label": "Inc 17"
+          },
+          {
+            "id": "rnd17",
+            "label": "Rnd 17"
+          },
+          {
+            "id": "inc18",
+            "label": "Inc 18"
+          },
+          {
+            "id": "rnd18",
+            "label": "Rnd 18"
+          },
+          {
+            "id": "inc19",
+            "label": "Inc 19"
+          },
+          {
+            "id": "rnd19",
+            "label": "Rnd 19"
+          },
+          {
+            "id": "inc20",
+            "label": "Inc 20"
+          },
+          {
+            "id": "rnd20",
+            "label": "Rnd 20"
+          },
+          {
+            "id": "inc21",
+            "label": "Inc 21"
+          },
+          {
+            "id": "rnd21",
+            "label": "Rnd 21"
+          },
+          {
+            "id": "inc22",
+            "label": "Inc 22"
+          },
+          {
+            "id": "rnd22",
+            "label": "Rnd 22"
+          },
+          {
+            "id": "inc23",
+            "label": "Inc 23"
+          },
+          {
+            "id": "rnd23",
+            "label": "Rnd 23"
+          },
+          {
+            "id": "inc24",
+            "label": "Inc 24"
+          },
+          {
+            "id": "rnd24",
+            "label": "Rnd 24"
+          },
+          {
+            "id": "inc25",
+            "label": "Inc 25"
+          },
+          {
+            "id": "rnd25",
+            "label": "Rnd 25"
+          },
+          {
+            "id": "inc26",
+            "label": "Inc 26"
+          },
+          {
+            "id": "rnd26",
+            "label": "Rnd 26"
+          },
+          {
+            "id": "inc27",
+            "label": "Inc 27"
+          },
+          {
+            "id": "rnd27",
+            "label": "Rnd 27"
+          },
+          {
+            "id": "inc28",
+            "label": "Inc 28"
+          },
+          {
+            "id": "rnd28",
+            "label": "Rnd 28"
+          },
+          {
+            "id": "inc29",
+            "label": "Inc 29"
+          },
+          {
+            "id": "rnd29",
+            "label": "Rnd 29"
+          },
+          {
+            "id": "inc30",
+            "label": "Inc 30"
+          },
+          {
+            "id": "rnd30",
+            "label": "Rnd 30"
+          },
+          {
+            "id": "inc31",
+            "label": "Inc 31"
+          },
+          {
+            "id": "rnd31",
+            "label": "Rnd 31"
+          },
+          {
+            "id": "inc32",
+            "label": "Inc 32"
+          },
+          {
+            "id": "rnd32",
+            "label": "Rnd 32"
+          },
+          {
+            "id": "inc33",
+            "label": "Inc 33"
+          },
+          {
+            "id": "rnd33",
+            "label": "Rnd 33"
+          },
+          {
+            "id": "inc34",
+            "label": "Inc 34"
+          },
+          {
+            "id": "rnd34",
+            "label": "Rnd 34"
+          },
+          {
+            "id": "inc35",
+            "label": "Inc 35"
+          },
+          {
+            "id": "rnd35",
+            "label": "Rnd 35"
+          },
+          {
+            "id": "inc36",
+            "label": "Inc 36"
+          },
+          {
+            "id": "rnd36",
+            "label": "Rnd 36"
+          },
+          {
+            "id": "inc37",
+            "label": "Inc 37"
+          },
+          {
+            "id": "rnd37",
+            "label": "Rnd 37"
+          },
+          {
+            "id": "inc38",
+            "label": "Inc 38"
+          },
+          {
+            "id": "rnd38",
+            "label": "Rnd 38"
+          },
+          {
+            "id": "inc39",
+            "label": "Inc 39"
+          },
+          {
+            "id": "rnd39",
+            "label": "Rnd 39"
+          },
+          {
+            "id": "inc40",
+            "label": "Inc 40"
+          },
+          {
+            "id": "rnd40",
+            "label": "Rnd 40"
+          },
+          {
+            "id": "inc41",
+            "label": "Inc 41"
+          },
+          {
+            "id": "rnd41",
+            "label": "Rnd 41"
+          },
+          {
+            "id": "inc42",
+            "label": "Inc 42"
+          },
+          {
+            "id": "rnd42",
+            "label": "Rnd 42"
+          },
+          {
+            "id": "inc43",
+            "label": "Inc 43"
+          },
+          {
+            "id": "rnd43",
+            "label": "Rnd 43"
+          },
+          {
+            "id": "inc44",
+            "label": "Inc 44"
+          },
+          {
+            "id": "rnd44",
+            "label": "Rnd 44"
+          },
+          {
+            "id": "inc45",
+            "label": "Inc 45"
+          },
+          {
+            "id": "rnd45",
+            "label": "Rnd 45"
+          },
+          {
+            "id": "inc46",
+            "label": "Inc 46"
+          },
+          {
+            "id": "rnd46",
+            "label": "Rnd 46"
+          },
+          {
+            "id": "inc47",
+            "label": "Inc 47"
+          },
+          {
+            "id": "rnd47",
+            "label": "Rnd 47"
+          },
+          {
+            "id": "inc48",
+            "label": "Inc 48"
+          },
+          {
+            "id": "rnd48",
+            "label": "Rnd 48"
+          },
+          {
+            "id": "inc49",
+            "label": "Inc 49"
+          },
+          {
+            "id": "rnd49",
+            "label": "Rnd 49"
+          },
+          {
+            "id": "inc50",
+            "label": "Inc 50"
+          },
+          {
+            "id": "rnd50",
+            "label": "Rnd 50"
+          },
+          {
+            "id": "inc51",
+            "label": "Inc 51"
+          },
+          {
+            "id": "rnd51",
+            "label": "Rnd 51"
+          },
+          {
+            "id": "inc52",
+            "label": "Inc 52"
+          },
+          {
+            "id": "rnd52",
+            "label": "Rnd 52"
+          },
+          {
+            "id": "inc53",
+            "label": "Inc 53"
+          },
+          {
+            "id": "rnd53",
+            "label": "Rnd 53"
+          },
+          {
+            "id": "inc54",
+            "label": "Inc 54"
+          },
+          {
+            "id": "rnd54",
+            "label": "Rnd 54"
+          },
+          {
+            "id": "inc55",
+            "label": "Inc 55"
+          },
+          {
+            "id": "rnd55",
+            "label": "Rnd 55"
+          },
+          {
+            "id": "inc56",
+            "label": "Inc 56"
+          },
+          {
+            "id": "rnd56",
+            "label": "Rnd 56"
+          },
+          {
+            "id": "inc57",
+            "label": "Inc 57"
+          },
+          {
+            "id": "rnd57",
+            "label": "Rnd 57"
+          },
+          {
+            "id": "inc58",
+            "label": "Inc 58"
+          },
+          {
+            "id": "rnd58",
+            "label": "Rnd 58"
+          },
+          {
+            "id": "inc59",
+            "label": "Inc 59"
+          },
+          {
+            "id": "rnd59",
+            "label": "Rnd 59"
+          },
+          {
+            "id": "inc60",
+            "label": "Inc 60"
+          },
+          {
+            "id": "rnd60",
+            "label": "Rnd 60"
+          },
+          {
+            "id": "inc61",
+            "label": "Inc 61"
+          },
+          {
+            "id": "rnd61",
+            "label": "Rnd 61"
+          },
+          {
+            "id": "inc62",
+            "label": "Inc 62"
+          },
+          {
+            "id": "rnd62",
+            "label": "Rnd 62"
+          },
+          {
+            "id": "inc63",
+            "label": "Inc 63"
+          },
+          {
+            "id": "rnd63",
+            "label": "Rnd 63"
+          },
+          {
+            "id": "inc64",
+            "label": "Inc 64"
+          },
+          {
+            "id": "rnd64",
+            "label": "Rnd 64"
+          },
+          {
+            "id": "inc65",
+            "label": "Inc 65"
+          },
+          {
+            "id": "rnd65",
+            "label": "Rnd 65"
+          },
+          {
+            "id": "inc66",
+            "label": "Inc 66"
+          },
+          {
+            "id": "rnd66",
+            "label": "Rnd 66"
+          },
+          {
+            "id": "inc67",
+            "label": "Inc 67"
+          },
+          {
+            "id": "rnd67",
+            "label": "Rnd 67"
+          },
+          {
+            "id": "inc68",
+            "label": "Inc 68"
+          },
+          {
+            "id": "rnd68",
+            "label": "Rnd 68"
+          },
+          {
+            "id": "inc69",
+            "label": "Inc 69"
+          },
+          {
+            "id": "rnd69",
+            "label": "Rnd 69"
+          },
+          {
+            "id": "inc70",
+            "label": "Inc 70"
+          },
+          {
+            "id": "rnd70",
+            "label": "Rnd 70"
+          },
+          {
+            "id": "inc71",
+            "label": "Inc 71"
+          },
+          {
+            "id": "rnd71",
+            "label": "Rnd 71"
+          },
+          {
+            "id": "inc72",
+            "label": "Inc 72"
+          },
+          {
+            "id": "rnd72",
+            "label": "Rnd 72"
+          },
+          {
+            "id": "inc73",
+            "label": "Inc 73"
+          },
+          {
+            "id": "rnd73",
+            "label": "Rnd 73"
+          },
+          {
+            "id": "inc74",
+            "label": "Inc 74"
+          },
+          {
+            "id": "rnd74",
+            "label": "Rnd 74"
+          },
+          {
+            "id": "inc75",
+            "label": "Inc 75"
+          },
+          {
+            "id": "rnd75",
+            "label": "Rnd 75"
+          },
+          {
+            "id": "inc76",
+            "label": "Inc 76"
+          },
+          {
+            "id": "rnd76",
+            "label": "Rnd 76"
+          },
+          {
+            "id": "inc77",
+            "label": "Inc 77"
+          },
+          {
+            "id": "rnd77",
+            "label": "Rnd 77"
+          },
+          {
+            "id": "inc78",
+            "label": "Inc 78"
+          },
+          {
+            "id": "rnd78",
+            "label": "Rnd 78"
+          },
+          {
+            "id": "inc79",
+            "label": "Inc 79"
+          },
+          {
+            "id": "rnd79",
+            "label": "Rnd 79"
+          },
+          {
+            "id": "inc80",
+            "label": "Inc 80"
+          },
+          {
+            "id": "rnd80",
+            "label": "Rnd 80"
+          },
+          {
+            "id": "inc81",
+            "label": "Inc 81"
+          },
+          {
+            "id": "rnd81",
+            "label": "Rnd 81"
+          },
+          {
+            "id": "inc82",
+            "label": "Inc 82"
+          },
+          {
+            "id": "rnd82",
+            "label": "Rnd 82"
+          },
+          {
+            "id": "inc83",
+            "label": "Inc 83"
+          },
+          {
+            "id": "rnd83",
+            "label": "Rnd 83"
+          },
+          {
+            "id": "inc84",
+            "label": "Inc 84"
+          },
+          {
+            "id": "rnd84",
+            "label": "Rnd 84"
+          },
+          {
+            "id": "inc85",
+            "label": "Inc 85"
+          },
+          {
+            "id": "rnd85",
+            "label": "Rnd 85"
+          },
+          {
+            "id": "inc86",
+            "label": "Inc 86"
+          },
+          {
+            "id": "rnd86",
+            "label": "Rnd 86"
+          },
+          {
+            "id": "inc87",
+            "label": "Inc 87"
+          },
+          {
+            "id": "rnd87",
+            "label": "Rnd 87"
+          },
+          {
+            "id": "inc88",
+            "label": "Inc 88"
+          },
+          {
+            "id": "rnd88",
+            "label": "Rnd 88"
+          },
+          {
+            "id": "inc89",
+            "label": "Inc 89"
+          },
+          {
+            "id": "rnd89",
+            "label": "Rnd 89"
+          },
+          {
+            "id": "inc90",
+            "label": "Inc 90"
+          },
+          {
+            "id": "rnd90",
+            "label": "Rnd 90"
+          },
+          {
+            "id": "inc91",
+            "label": "Inc 91"
+          },
+          {
+            "id": "rnd91",
+            "label": "Rnd 91"
+          },
+          {
+            "id": "inc92",
+            "label": "Inc 92"
+          },
+          {
+            "id": "rnd92",
+            "label": "Rnd 92"
+          },
+          {
+            "id": "inc93",
+            "label": "Inc 93"
+          },
+          {
+            "id": "rnd93",
+            "label": "Rnd 93"
+          },
+          {
+            "id": "inc94",
+            "label": "Inc 94"
+          },
+          {
+            "id": "rnd94",
+            "label": "Rnd 94"
+          },
+          {
+            "id": "inc95",
+            "label": "Inc 95"
+          },
+          {
+            "id": "rnd95",
+            "label": "Rnd 95"
+          },
+          {
+            "id": "inc96",
+            "label": "Inc 96"
+          },
+          {
+            "id": "rnd96",
+            "label": "Rnd 96"
+          },
+          {
+            "id": "inc97",
+            "label": "Inc 97"
+          },
+          {
+            "id": "rnd97",
+            "label": "Rnd 97"
+          },
+          {
+            "id": "inc98",
+            "label": "Inc 98"
+          },
+          {
+            "id": "rnd98",
+            "label": "Rnd 98"
+          },
+          {
+            "id": "inc99",
+            "label": "Inc 99"
+          },
+          {
+            "id": "rnd99",
+            "label": "Rnd 99"
+          },
+          {
+            "id": "inc100",
+            "label": "Inc 100"
+          },
+          {
+            "id": "rnd100",
+            "label": "Rnd 100"
+          },
+          {
+            "id": "inc101",
+            "label": "Inc 101"
+          },
+          {
+            "id": "rnd101",
+            "label": "Rnd 101"
+          },
+          {
+            "id": "inc102",
+            "label": "Inc 102"
+          },
+          {
+            "id": "rnd102",
+            "label": "Rnd 102"
+          },
+          {
+            "id": "inc103",
+            "label": "Inc 103"
+          },
+          {
+            "id": "rnd103",
+            "label": "Rnd 103"
+          },
+          {
+            "id": "inc104",
+            "label": "Inc 104"
+          },
+          {
+            "id": "rnd104",
+            "label": "Rnd 104"
+          },
+          {
+            "id": "inc105",
+            "label": "Inc 105"
+          },
+          {
+            "id": "rnd105",
+            "label": "Rnd 105"
+          },
+          {
+            "id": "inc106",
+            "label": "Inc 106"
+          },
+          {
+            "id": "rnd106",
+            "label": "Rnd 106"
+          },
+          {
+            "id": "inc107",
+            "label": "Inc 107"
+          },
+          {
+            "id": "rnd107",
+            "label": "Rnd 107"
+          },
+          {
+            "id": "inc108",
+            "label": "Inc 108"
+          },
+          {
+            "id": "rnd108",
+            "label": "Rnd 108"
+          },
+          {
+            "id": "inc109",
+            "label": "Inc 109"
+          },
+          {
+            "id": "rnd109",
+            "label": "Rnd 109"
+          },
+          {
+            "id": "inc110",
+            "label": "Inc 110"
+          },
+          {
+            "id": "rnd110",
+            "label": "Rnd 110"
+          },
+          {
+            "id": "inc111",
+            "label": "Inc 111"
+          },
+          {
+            "id": "rnd111",
+            "label": "Rnd 111"
+          },
+          {
+            "id": "inc112",
+            "label": "Inc 112"
+          },
+          {
+            "id": "rnd112",
+            "label": "Rnd 112"
+          },
+          {
+            "id": "inc113",
+            "label": "Inc 113"
+          },
+          {
+            "id": "rnd113",
+            "label": "Rnd 113"
+          },
+          {
+            "id": "inc114",
+            "label": "Inc 114"
+          },
+          {
+            "id": "rnd114",
+            "label": "Rnd 114"
+          },
+          {
+            "id": "inc115",
+            "label": "Inc 115"
+          },
+          {
+            "id": "rnd115",
+            "label": "Rnd 115"
+          },
+          {
+            "id": "inc116",
+            "label": "Inc 116"
+          },
+          {
+            "id": "rnd116",
+            "label": "Rnd 116"
+          },
+          {
+            "id": "inc117",
+            "label": "Inc 117"
+          },
+          {
+            "id": "rnd117",
+            "label": "Rnd 117"
+          },
+          {
+            "id": "inc118",
+            "label": "Inc 118"
+          },
+          {
+            "id": "rnd118",
+            "label": "Rnd 118"
+          },
+          {
+            "id": "inc119",
+            "label": "Inc 119"
+          },
+          {
+            "id": "rnd119",
+            "label": "Rnd 119"
+          },
+          {
+            "id": "inc120",
+            "label": "Inc 120"
+          },
+          {
+            "id": "rnd120",
+            "label": "Rnd 120"
+          },
+          {
+            "id": "inc121",
+            "label": "Inc 121"
+          },
+          {
+            "id": "rnd121",
+            "label": "Rnd 121"
+          },
+          {
+            "id": "inc122",
+            "label": "Inc 122"
+          },
+          {
+            "id": "rnd122",
+            "label": "Rnd 122"
+          },
+          {
+            "id": "inc123",
+            "label": "Inc 123"
+          },
+          {
+            "id": "rnd123",
+            "label": "Rnd 123"
+          },
+          {
+            "id": "inc124",
+            "label": "Inc 124"
+          },
+          {
+            "id": "rnd124",
+            "label": "Rnd 124"
+          },
+          {
+            "id": "inc125",
+            "label": "Inc 125"
+          },
+          {
+            "id": "rnd125",
+            "label": "Rnd 125"
+          },
+          {
+            "id": "inc126",
+            "label": "Inc 126"
+          },
+          {
+            "id": "rnd126",
+            "label": "Rnd 126"
+          },
+          {
+            "id": "inc127",
+            "label": "Inc 127"
+          },
+          {
+            "id": "rnd127",
+            "label": "Rnd 127"
+          }
         ]
-      }
+      },
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "pingpong",
       "label": "Pingpong",
       "default": 0,
-      "display": "enum",
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Off",
-          "On"
+          {
+            "id": "off",
+            "label": "Off"
+          },
+          {
+            "id": "on",
+            "label": "On"
+          }
         ]
-      }
+      },
+      "slot": 1,
+      "unit": "none",
+      "caption": "enumLabel"
     }
-  ]
+  ],
+  "savedOrder": {
+    "parameters": [
+      [
+        "sync",
+        false,
+        [
+          "off",
+          "on"
+        ]
+      ],
+      [
+        "time",
+        false,
+        []
+      ],
+      [
+        "feedback",
+        false,
+        []
+      ],
+      [
+        "dry",
+        false,
+        []
+      ],
+      [
+        "taps",
+        false,
+        [
+          "choice0",
+          "choice1",
+          "choice2",
+          "choice3",
+          "choice4"
+        ]
+      ],
+      [
+        "deviate",
+        false,
+        []
+      ],
+      [
+        "curve",
+        false,
+        []
+      ],
+      [
+        "diffuse",
+        false,
+        []
+      ]
+    ],
+    "shift": [
+      [
+        "mode",
+        false,
+        [
+          "inc",
+          "rnd",
+          "inc2",
+          "rnd2",
+          "inc3",
+          "rnd3",
+          "inc4",
+          "rnd4",
+          "inc5",
+          "rnd5",
+          "inc6",
+          "rnd6",
+          "inc7",
+          "rnd7",
+          "inc8",
+          "rnd8",
+          "inc9",
+          "rnd9",
+          "inc10",
+          "rnd10",
+          "inc11",
+          "rnd11",
+          "inc12",
+          "rnd12",
+          "inc13",
+          "rnd13",
+          "inc14",
+          "rnd14",
+          "inc15",
+          "rnd15",
+          "inc16",
+          "rnd16",
+          "inc17",
+          "rnd17",
+          "inc18",
+          "rnd18",
+          "inc19",
+          "rnd19",
+          "inc20",
+          "rnd20",
+          "inc21",
+          "rnd21",
+          "inc22",
+          "rnd22",
+          "inc23",
+          "rnd23",
+          "inc24",
+          "rnd24",
+          "inc25",
+          "rnd25",
+          "inc26",
+          "rnd26",
+          "inc27",
+          "rnd27",
+          "inc28",
+          "rnd28",
+          "inc29",
+          "rnd29",
+          "inc30",
+          "rnd30",
+          "inc31",
+          "rnd31",
+          "inc32",
+          "rnd32",
+          "inc33",
+          "rnd33",
+          "inc34",
+          "rnd34",
+          "inc35",
+          "rnd35",
+          "inc36",
+          "rnd36",
+          "inc37",
+          "rnd37",
+          "inc38",
+          "rnd38",
+          "inc39",
+          "rnd39",
+          "inc40",
+          "rnd40",
+          "inc41",
+          "rnd41",
+          "inc42",
+          "rnd42",
+          "inc43",
+          "rnd43",
+          "inc44",
+          "rnd44",
+          "inc45",
+          "rnd45",
+          "inc46",
+          "rnd46",
+          "inc47",
+          "rnd47",
+          "inc48",
+          "rnd48",
+          "inc49",
+          "rnd49",
+          "inc50",
+          "rnd50",
+          "inc51",
+          "rnd51",
+          "inc52",
+          "rnd52",
+          "inc53",
+          "rnd53",
+          "inc54",
+          "rnd54",
+          "inc55",
+          "rnd55",
+          "inc56",
+          "rnd56",
+          "inc57",
+          "rnd57",
+          "inc58",
+          "rnd58",
+          "inc59",
+          "rnd59",
+          "inc60",
+          "rnd60",
+          "inc61",
+          "rnd61",
+          "inc62",
+          "rnd62",
+          "inc63",
+          "rnd63",
+          "inc64",
+          "rnd64",
+          "inc65",
+          "rnd65",
+          "inc66",
+          "rnd66",
+          "inc67",
+          "rnd67",
+          "inc68",
+          "rnd68",
+          "inc69",
+          "rnd69",
+          "inc70",
+          "rnd70",
+          "inc71",
+          "rnd71",
+          "inc72",
+          "rnd72",
+          "inc73",
+          "rnd73",
+          "inc74",
+          "rnd74",
+          "inc75",
+          "rnd75",
+          "inc76",
+          "rnd76",
+          "inc77",
+          "rnd77",
+          "inc78",
+          "rnd78",
+          "inc79",
+          "rnd79",
+          "inc80",
+          "rnd80",
+          "inc81",
+          "rnd81",
+          "inc82",
+          "rnd82",
+          "inc83",
+          "rnd83",
+          "inc84",
+          "rnd84",
+          "inc85",
+          "rnd85",
+          "inc86",
+          "rnd86",
+          "inc87",
+          "rnd87",
+          "inc88",
+          "rnd88",
+          "inc89",
+          "rnd89",
+          "inc90",
+          "rnd90",
+          "inc91",
+          "rnd91",
+          "inc92",
+          "rnd92",
+          "inc93",
+          "rnd93",
+          "inc94",
+          "rnd94",
+          "inc95",
+          "rnd95",
+          "inc96",
+          "rnd96",
+          "inc97",
+          "rnd97",
+          "inc98",
+          "rnd98",
+          "inc99",
+          "rnd99",
+          "inc100",
+          "rnd100",
+          "inc101",
+          "rnd101",
+          "inc102",
+          "rnd102",
+          "inc103",
+          "rnd103",
+          "inc104",
+          "rnd104",
+          "inc105",
+          "rnd105",
+          "inc106",
+          "rnd106",
+          "inc107",
+          "rnd107",
+          "inc108",
+          "rnd108",
+          "inc109",
+          "rnd109",
+          "inc110",
+          "rnd110",
+          "inc111",
+          "rnd111",
+          "inc112",
+          "rnd112",
+          "inc113",
+          "rnd113",
+          "inc114",
+          "rnd114",
+          "inc115",
+          "rnd115",
+          "inc116",
+          "rnd116",
+          "inc117",
+          "rnd117",
+          "inc118",
+          "rnd118",
+          "inc119",
+          "rnd119",
+          "inc120",
+          "rnd120",
+          "inc121",
+          "rnd121",
+          "inc122",
+          "rnd122",
+          "inc123",
+          "rnd123",
+          "inc124",
+          "rnd124",
+          "inc125",
+          "rnd125",
+          "inc126",
+          "rnd126",
+          "inc127",
+          "rnd127"
+        ]
+      ],
+      [
+        "pingpong",
+        false,
+        [
+          "off",
+          "on"
+        ]
+      ]
+    ]
+  }
 }
