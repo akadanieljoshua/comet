@@ -23,7 +23,7 @@ static void show(const opxy::i32* slots, unsigned page) {
         input.shown[i] = static_cast<opxy::u8>(page ? 4 + i : i);
         input.parameters[i] = slots[input.shown[i]];
     }
-    comet::display(state, input, frame);
+    comet::display(state, opxy::EffectScreenInput{input, false, {}, {}, {}}, frame);
 }
 // Page 1's titles are text slots 0..3, its values 4..7; page 2's 8..11 and 12..15.
 static bool says(unsigned slot, const char* text) { return std::strcmp(frame.texts[slot].chars, text) == 0; }

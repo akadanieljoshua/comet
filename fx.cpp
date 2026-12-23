@@ -1,5 +1,5 @@
 #include "core.h"
-#include <opxy/q31.hpp>
+#include <opxy/math/Q31.hpp>
 
 // Comet, inspired by the Ursa Major SST-282 and Sabroi's AS D-Delay, on the
 // core Ping Pong's foundation. The

@@ -63,16 +63,16 @@ i32 units_of(const i32* slots, u32 multiple, bool bounce) {
     return static_cast<i32>(bounce ? (time > kLongestCenti ? kLongestCenti : time) + tap : tap);
 }
 
-void draw_taps(DisplayState& state, const Input& input, Frame& frame) {
-    const i32* const slots = input.slots;
+void draw_taps(DisplayState& state, const opxy::EffectScreenInput& input, Frame& frame) {
+    const i32* const slots = input.slots().data();
     const bool sync = synced(slots[0]);
     const u32 taps = 1 + choice(slots[4], 5);
     // With one tap Deviate, Curve and Mode are off: the other taps' markers
     // wait on Time rather than following them.
     const u32 deviate = taps == 1 ? 0 : unit15(slots[5]);
     const u32 exponent = curve_exponent(unit15(slots[6]));
-    const u32 mode = input.choices[0];  // Inc, Rnd, Inc, Rnd, ...
-    const bool pingpong = input.choices[1] == 1;
+    const u32 mode = input.choice(0);  // Inc, Rnd, Inc, Rnd, ...
+    const bool pingpong = input.choice(1) == 1;
     i32 target[2][5];
     for (u32 side = 0; side < 2; ++side)
         for (u32 k = 0; k < 5; ++k) {
@@ -82,9 +82,9 @@ void draw_taps(DisplayState& state, const Input& input, Frame& frame) {
         }
     // Positions glide in the timeline's units; a change between note lengths
     // and time snaps them.
-    const bool snap = !state.started || state.track != input.track || input.reduced_motion ||
+    const bool snap = !state.started || state.track != input.track().firmwareIndex() || input.reducedMotion() ||
                       state.synced != static_cast<u32>(sync);
-    const i32 dt = input.elapsed < 0 ? 0 : input.elapsed > 205 ? 205 : input.elapsed;
+    const i32 dt = input.elapsed() < 0 ? 0 : input.elapsed() > 205 ? 205 : input.elapsed();
     const i32 share = (dt << 10) / (dt + kSettle);  // Q10
     for (u32 side = 0; side < 2; ++side)
         for (u32 k = 0; k < 5; ++k) {
@@ -99,7 +99,7 @@ void draw_taps(DisplayState& state, const Input& input, Frame& frame) {
             at += ((target[side][k] - at) * share) >> 10;  // < 2^29: a few seconds in hundredths of a ms, Q10
         }
     state.started = 1;
-    state.track = input.track;
+    state.track = input.track().firmwareIndex();
     state.synced = sync;
     // Q10 pixels for a time on this scale, stopped at the timeline's end: a
     // constant Q16 factor, so no 64-bit division (the macOS compiler profile has
@@ -116,7 +116,7 @@ void draw_taps(DisplayState& state, const Input& input, Frame& frame) {
             const u32 strip = k * 2 + side;
             const i32 y = (kTop + kPair * static_cast<i32>(k) + kSide * static_cast<i32>(side)) * unit;
             if (on)
-                place(frame, kFirstStrip + strip, kLeft * unit, y, unit, 0, keep);
+                place(frame, kFirstStrip + strip, kLeft * unit, y, unit, 0, opxy::draw::Paint::keep);
             else
                 hide(frame, kFirstStrip + strip);
             // The smear: kSmear markers from the tap back to where it was
@@ -130,7 +130,7 @@ void draw_taps(DisplayState& state, const Input& input, Frame& frame) {
             for (u32 j = 0; j < kSmear; ++j) {
                 const i32 x = now + (then - now) * static_cast<i32>(j) / static_cast<i32>(kSmear - 1);
                 const u32 shade = on ? kFade[j] + k : kGreyMarker;
-                place(frame, first + (kSmear - 1 - j), x - 2 * unit, y, unit, shade, fill_and_stroke);
+                place(frame, first + (kSmear - 1 - j), x - 2 * unit, y, unit, shade, opxy::draw::Paint::fill_and_stroke);
             }
         }
         const char number[2] = {static_cast<char>('1' + k), 0};
@@ -154,7 +154,7 @@ void draw_taps(DisplayState& state, const Input& input, Frame& frame) {
         while (mark[width]) ++width;
         width *= 5;
         const i32 left = i == 0 ? x : i == marks - 1 ? x - width : x - width / 2;
-        place(frame, node, x * unit, kTop * unit, unit, 0, keep);
+        place(frame, node, x * unit, kTop * unit, unit, 0, opxy::draw::Paint::keep);
         text(frame, slot, left * unit, kScaleY * unit, unit, mark);
     }
 }
@@ -201,37 +201,37 @@ inline void display_reset(DisplayState& state) {
     state.track = 0;
 }
 
-inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::EffectScreenInput& input, Frame& frame) {
     using namespace opxy::draw;
     using namespace detail;
     // Page 1: Sync, Time, Feedback, Dry. Page 2: Taps, Deviate, Curve, Diffuse.
     // Shift + encoder 1: Mode; Shift + encoder 2: Pingpong.
-    const u32 taps = 1 + choice(input.slots[4], 5);
+    const u32 taps = 1 + choice(input.slots()[4], 5);
     char values[8][header_capacity];
-    copy(values[0], header_capacity, synced(input.slots[0]) ? "on" : "off");
-    const char* const time = time_caption(values[1], input.slots[0], input.slots[1]);
-    header_amount(values[2], header_capacity, input.slots[2]);
-    header_amount(values[3], header_capacity, input.slots[3]);
+    copy(values[0], header_capacity, synced(input.slots()[0]) ? "on" : "off");
+    const char* const time = time_caption(values[1], input.slots()[0], input.slots()[1]);
+    header_amount(values[2], header_capacity, input.slots()[2]);
+    header_amount(values[3], header_capacity, input.slots()[3]);
     const char digit[2] = {static_cast<char>('0' + taps), 0};
     copy(values[4], header_capacity, digit);
     // Deviate, Curve and Mode spread taps 2..5, as in D-Delay, which greys them
     // out with one tap: then Comet is a plain delay and they read off.
     // Deviate at 0 is off too, and Curve with it: there is nothing to bend.
-    const bool spread_off = taps == 1 || unit15(input.slots[5]) == 0;
+    const bool spread_off = taps == 1 || unit15(input.slots()[5]) == 0;
     if (spread_off) copy(values[5], header_capacity, "off");
-    else header_amount(values[5], header_capacity, input.slots[5]);
+    else header_amount(values[5], header_capacity, input.slots()[5]);
     if (spread_off) copy(values[6], header_capacity, "off");
-    else header_amount(values[6], header_capacity, input.slots[6]);
-    header_amount(values[7], header_capacity, input.slots[7]);
+    else header_amount(values[6], header_capacity, input.slots()[6]);
+    header_amount(values[7], header_capacity, input.slots()[7]);
     const char* titles[8] = {"Sync", time, "Feedback", "Dry", "Taps", "Deviate", "Curve", "Diffuse"};
     // While Shift is held, the edited row's first two columns show the shift
     // row: Mode and Pingpong.
-    if (input.shift) {
-        const u32 column = input.line ? 4 : 0;
+    if (input.isShiftHeld()) {
+        const u32 column = input.line() ? 4 : 0;
         titles[column] = "Mode";
-        copy(values[column], header_capacity, is_random(input.choices[0]) ? "rnd" : "inc");
+        copy(values[column], header_capacity, is_random(input.choice(0)) ? "rnd" : "inc");
         titles[column + 1] = "Pingpong";
-        copy(values[column + 1], header_capacity, input.choices[1] ? "on" : "off");
+        copy(values[column + 1], header_capacity, input.choice(1) ? "on" : "off");
     }
     page_header(state.header, input, frame, titles, values, 0);
     draw_taps(state, input, frame);

@@ -1,5 +1,5 @@
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 // Free Time's range. The lines keep 32-bit
 // samples, as Ping Pong does (proven on the OP-XY): two lines of 63,104 frames

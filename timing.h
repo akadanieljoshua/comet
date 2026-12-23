@@ -1,6 +1,6 @@
 #pragma once
-#include <opxy/types.hpp>
-#include <opxy/q31.hpp>
+#include <opxy/core/Types.hpp>
+#include <opxy/math/Q31.hpp>
 #include "range.h"
 
 // Shared by the audio (fx.cpp) and the page (display.cpp): what Sync and Time
